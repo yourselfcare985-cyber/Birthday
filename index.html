@@ -1,1 +1,125 @@
-# Birthday
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Harshita 🎂</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470') no-repeat center/cover;
+}
+
+/* Wooden board */
+.board {
+  background: rgba(139,69,19,0.85);
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  color: white;
+  max-width: 320px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.board h2 {
+  margin: 0;
+}
+
+.board p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* Heart Button */
+.heart-btn {
+  margin-top: 20px;
+  font-size: 30px;
+  cursor: pointer;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Card */
+.card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  transition: 0.5s;
+  z-index: 2;
+}
+
+.card.show {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.card h1 {
+  color: #ff4d88;
+}
+
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: red;
+  top: 0;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="board">
+  <h2>Here's a small gift for you <b>Madam jii</b></h2>
+  <p>I didn't want to wish you in a boring way,<br>So I made this</p>
+
+  <div class="heart-btn" onclick="openCard()">❤️</div>
+</div>
+
+<div class="card" id="card">
+  <h1>Happy Birthday 🎂 Harshiiii❤️</h1>
+  <p>May God bless you and fill your year with happiness 😊😊</p>
+</div>
+
+<script>
+function openCard() {
+  document.getElementById("card").classList.add("show");
+
+  // Confetti effect
+  for (let i = 0; i < 50; i++) {
+    let conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.background = "hsl(" + Math.random()*360 + ",100%,50%)";
+    conf.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    document.body.appendChild(conf);
+  }
+}
+</script>
+
+</body>
+</html>
